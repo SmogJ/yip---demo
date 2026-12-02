@@ -9,6 +9,7 @@
 </head>
 <body>
 
+<div class="demo-banner">Simulated prototype — this registration form is demo-only and does not store personal data or process payments.</div>
 <header class="site-header">
   <nav class="nav">
     <a href="../index.html" class="brand"><span class="brand-mark">Y</span> Youth Impact Project</a>
@@ -39,23 +40,23 @@
 
       <div>
         <span class="kicker">Why register</span>
-        <h2>What you get as a member</h2>
-        <p>Free membership gives you full access to the video library and community updates. The supporter plan adds live mentorship sessions and priority access to paid gigs as they open up.</p>
+        <h2>What you get in Pilot #1</h2>
+        <p>Pilot #1 (ages 18–30) is completely free: you get access to the featured recorded lesson and the weekly quiz to track your learning points. Paid memberships and prize campaigns are deferred until after the pilot.</p>
 
         <div class="ps-grid" style="grid-template-columns:1fr;">
           <div class="ps-card solution">
-            <span class="tag">FREE MEMBERSHIP</span>
-            <p>Full video library access, community updates, and a personal dashboard.</p>
+            <span class="tag">PILOT #1 — FREE ACCESS</span>
+            <p>Full access to the Pilot #1 lesson, weekly quiz participation, and score-proportional learning points.</p>
           </div>
           <div class="ps-card problem">
-            <span class="tag">SUPPORTER PLAN — ₦1,500/MONTH</span>
-            <p>Everything in Free, plus live mentorship sessions and priority access to paid gigs.</p>
+            <span class="tag">FUTURE MEMBERSHIP (COMING LATER)</span>
+            <p>Platform-wide quiz subscription and Paystack billing will be introduced in a post-pilot phase.</p>
           </div>
         </div>
 
         <div class="form-note">
           <span>🔒</span>
-          <span>Recurring payments for the Supporter plan are processed securely via Paystack. This demo form does not yet charge a live card — payment integration is the next build phase.</span>
+          <span>This static prototype form does not store personal data or process live payments. Real accounts and backend persistence are being built in Django.</span>
         </div>
       </div>
 
@@ -64,13 +65,13 @@
           <div class="plan-toggle" role="radiogroup" aria-label="Choose a plan">
             <label class="plan-option selected">
               <input type="radio" name="plan" value="free" checked style="display:none;">
-              <div class="plan-name">Free</div>
-              <div class="plan-price">₦0 / forever</div>
+              <div class="plan-name">Pilot #1 Free</div>
+              <div class="plan-price">₦0 / pilot</div>
             </label>
             <label class="plan-option">
               <input type="radio" name="plan" value="supporter" style="display:none;">
-              <div class="plan-name">Supporter</div>
-              <div class="plan-price">₦1,500 / month</div>
+              <div class="plan-name">Future Plan</div>
+              <div class="plan-price">Post-pilot preview</div>
             </label>
           </div>
 
@@ -80,8 +81,8 @@
               <input type="text" id="fname" name="fname" placeholder="e.g. Amina Yusuf" required>
             </div>
             <div class="field">
-              <label for="age">Age</label>
-              <input type="number" id="age" name="age" min="13" max="35" placeholder="e.g. 19" required>
+              <label for="age">Age (18–30)</label>
+              <input type="number" id="age" name="age" min="18" max="30" placeholder="e.g. 21" required>
             </div>
           </div>
 

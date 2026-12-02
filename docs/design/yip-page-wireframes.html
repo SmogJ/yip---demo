@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Low-fidelity responsive wireframes for the Youth Impact Project public website pages.">
+  <title>YIP - Public Site Page Wireframes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #14133a;
+      --coral: #e85d5d;
+      --aqua: #00a6a6;
+      --gold: #f2c94c;
+      --paper: #fbfbf9;
+      --paper-dim: #f1f1ee;
+      --line: #d7d8d8;
+      --muted: #62627a;
+      --white: #fff;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--navy);
+      font: 16px/1.55 Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      line-height: 1.18;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .4rem; }
+    h2 { font-size: 1.45rem; margin: 0 0 .55rem; }
+    h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+    p { color: var(--muted); margin: 0 0 .7rem; }
+    a { color: #075f65; }
+    a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    .intro { max-width: 76ch; margin-bottom: 1.25rem; }
+    .token-grid, .page-list { display: grid; gap: 1rem; margin: 1.2rem 0; }
+    .token-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .token, .page, .shared {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .page { padding: clamp(.85rem, 2vw, 1.3rem); }
+    .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #888; margin-right: .25rem; vertical-align: -2px; }
+    .accent { color: var(--coral); font-weight: 700; }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr); gap: 1rem; align-items: start; }
+    .canvas { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .65rem; }
+    .nav, .footer, .block, .card, .form, .player, .alert {
+      border: 1px dashed #9292a0;
+      border-radius: 4px;
+      padding: .55rem;
+      margin-bottom: .5rem;
+      background: var(--white);
+    }
+    .nav, .footer { background: var(--paper-dim); }
+    .nav { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font-size: .82rem; }
+    .nav strong { color: var(--navy); }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    .hero { background: #f3f2f7; border-left: 4px solid var(--coral); min-height: 110px; }
+    .action { display: inline-block; padding: .25rem .55rem; margin: .2rem .2rem 0 0; border: 1px solid var(--coral); border-radius: 3px; font-size: .78rem; }
+    .action.secondary { border-color: var(--navy); }
+    .card { min-height: 60px; }
+    .player { min-height: 125px; background: #ececf1; display: grid; place-items: center; text-align: center; }
+    .form { background: #fafafa; }
+    .field { display: block; border: 1px solid var(--line); border-radius: 3px; padding: .32rem; margin: .35rem 0; color: var(--muted); font-size: .78rem; }
+    .alert { background: #fff8df; border-left: 4px solid #9a7400; }
+    .label, .small { color: var(--muted); font-size: .82rem; }
+    .mobile { border-left: 3px solid var(--aqua); padding-left: .7rem; font-size: .9rem; }
+    .sidebar h3 { margin-top: .2rem; }
+    .sidebar p { font-size: .9rem; }
+    .tags { display: flex; gap: .35rem; flex-wrap: wrap; margin: .55rem 0; }
+    .tag { border: 1px solid var(--line); border-radius: 99px; padding: .15rem .5rem; font-size: .76rem; }
+    .tag.active { background: #e5f4f2; border-color: var(--aqua); }
+    .callout { border-left: 4px solid var(--aqua); padding: .55rem .7rem; background: #eef7f5; }
+    .toc { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; }
+    .toc a { font-weight: 600; }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 1.25rem .8rem 2rem; }
+      .layout, .row { grid-template-columns: 1fr; }
+      .three { grid-template-columns: 1fr; }
+      .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Youth Impact Project - page wireframes</h1>
+      <p>A structural proposal for the five current public-site pages: Home, About, Videos, Contact and Register. These are low-fidelity layouts, not a production feature specification.</p>
+    </header>
+
+    <nav class="toc" aria-label="Wireframe pages">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#videos">Videos</a>
+      <a href="#contact">Contact</a>
+      <a href="#register">Register</a>
+    </nav>
+
+    <section class="token-grid" aria-label="Design direction">
+      <article class="token">
+        <h2>Design direction</h2>
+        <p><span class="swatch" style="background:#14133A"></span>Navy <code>#14133A</code> - trust and structure</p>
+        <p><span class="swatch" style="background:#E85D5D"></span>Coral <code>#E85D5D</code> - primary actions</p>
+        <p><span class="swatch" style="background:#00A6A6"></span>Aqua <code>#00A6A6</code> - learning and support</p>
+        <p><span class="swatch" style="background:#F2C94C"></span>Gold <code>#F2C94C</code> - limited emphasis</p>
+        <p><span class="swatch" style="background:#FBFBF9"></span>Paper <code>#FBFBF9</code> - quiet content surface</p>
+      </article>
+      <article class="token">
+        <h2>Type and layout</h2>
+        <p><strong>Headings:</strong> Fraunces. <strong>Body and UI:</strong> Inter.</p>
+        <p>Use a readable, left-aligned content column; reserve centered alignment for short page introductions or a single action.</p>
+        <p>Desktop: constrained content width with page-specific columns. Mobile: one column, with form controls and primary actions full width.</p>
+      </article>
+      <article class="token">
+        <h2>Principles</h2>
+        <p>Make the learning journey - not a dashboard, leaderboard or growth statistic - the memorable element.</p>
+        <p>Use only verifiable impact claims. Do not incentivize social likes, follows, views or shares.</p>
+        <p>Keep forms and video embeds clear about what is and is not live. Support keyboard use, visible focus and reduced motion.</p>
+      </article>
+    </section>
+
+    <aside class="callout">
+      <strong>Scope note:</strong> the optional account dashboard and future event, quiz, reward and payment flows are not included. The plan treats them as decision-gated future work, not approved pages for this prototype.
+    </aside>
+
+    <div class="page-list">
+      <article class="page" id="home">
+        <h2>Home</h2>
+        <div class="layout">
+          <div class="canvas">
+            <div class="nav"><strong>YIP mark + name</strong><span>Home · About · Videos · Contact · Register</span></div>
+            <div class="block hero">
+              <strong>Turn scroll time into skill time.</strong>
+              <p>Short statement of the problem YIP addresses and the practical learning it offers.</p>
+              <span class="action">Explore lessons</span><span class="action secondary">Our approach</span>
+              <p class="label">Right side: simple “pressure to skills to opportunity” pathway illustration</p>
+            </div>
+            <div class="row">
+              <div class="block"><strong>What young people face</strong><p>Brief, sourced explanation of online pressure and financial risk.</p></div>
+              <div class="block"><strong>What YIP offers</strong><p>Financial literacy, entrepreneurship learning and mentorship.</p></div>
+            </div>
+            <div class="block">
+              <strong>Learn something practical</strong>
+              <div class="three">
+                <div class="card">Lesson: money skills</div>
+                <div class="card">Lesson: starting small</div>
+                <div class="card">Story: honest work</div>
+              </div>
+              <span class="action">Browse all videos</span>
+            </div>
+            <div class="block"><strong>Mission and values</strong><p>One-sentence mission followed by a compact, unnumbered values row.</p></div>
+            <div class="block"><strong>Take the next step</strong><p>Register or contact YIP, with prototype status made clear on the destination page.</p></div>
+            <div class="footer">Shared footer: short mission · page links · contact · social channels</div>
+          </div>
+          <aside class="sidebar">
+            <h3>Mobile order</h3>
+            <p class="mobile">Header → headline and actions → pathway illustration → problem/response → featured lessons → mission and values → next step → footer.</p>
+            <hr class="rule">
+            <h3>Content review</h3>
+            <p>Remove unsupported “active learners,” earnings and social-use statistics unless their sources and definitions are confirmed. Resolve inconsistent audience-age claims before publishing them.</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="page" id="about">
+        <h2>About</h2>
+        <div class="layout">
+          <div class="canvas">
+            <div class="nav"><strong>YIP mark + name</strong><span>Home · About · Videos · Contact · Register</span></div>
+            <div class="block hero"><strong>Why Youth Impact Project exists</strong><p>Short, plain-language introduction to the challenge and YIP’s response.</p></div>
+            <div class="row">
+              <div class="block"><strong>The challenge</strong><p>Story and context in a readable text column.</p><strong>YIP’s response</strong><p>Practical learning, mentorship and legitimate opportunity.</p></div>
+              <div class="block"><strong>From pressure to possibility</strong><p>Simple visual sequence: social pressure → useful skills → safer choices.</p><p class="label">Use evidence and source notes for any numerical claim.</p></div>
+            </div>
+            <div class="block">
+              <strong>Mission</strong><p>One prominent mission statement, followed by a restrained values grid.</p>
+              <div class="four"><div class="card">Integrity</div><div class="card">Education</div><div class="card">Empowerment</div><div class="card">Impact</div></div>
+            </div>
+            <div class="block">
+              <strong>The team</strong><p>Profile grid with approved portrait, role and concise biography.</p>
+              <div class="four"><div class="card">Profile</div><div class="card">Profile</div><div class="card">Profile</div><div class="card">Profile</div></div>
+            </div>
+            <div class="block"><strong>Work with YIP</strong><p>Register or discuss a partnership.</p></div>
+            <div class="footer">Shared footer</div>
+          </div>
+          <aside class="sidebar">
+            <h3>Mobile order</h3>
+            <p class="mobile">Introduction → challenge and response → pathway graphic → mission and values → team profiles → partnership/register action.</p>
+            <hr class="rule">
+            <h3>Content review</h3>
+            <p>Keep the story specific and supportive. Avoid presenting projected outcomes as achieved impact or treating the expansion of the age range as decided.</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="page" id="videos">
+        <h2>Videos</h2>
+        <div class="layout">
+          <div class="canvas">
+            <div class="nav"><strong>YIP mark + name</strong><span>Home · About · Videos · Contact · Register</span></div>
+            <div class="block hero"><strong>Training built for your phone, on your time</strong><p>Introduce the short, practical learning library.</p></div>
+            <div class="row">
+              <div class="player"><div><strong>Featured lesson player</strong><p>16:9 placeholder · user-started playback</p></div></div>
+              <div class="block"><strong>Lesson title and summary</strong><p>Track · duration · what the learner will take away.</p><p>Transcript or captions link; low-bandwidth option where available.</p></div>
+            </div>
+            <div class="block">
+              <strong>Browse lessons</strong>
+              <div class="tags"><span class="tag active">All</span><span class="tag">Money skills</span><span class="tag">Entrepreneurship</span><span class="tag">Youth stories</span></div>
+              <div class="three"><div class="card">Thumbnail · title · duration</div><div class="card">Thumbnail · title · duration</div><div class="card">Thumbnail · title · duration</div></div>
+            </div>
+            <div class="block"><strong>Continue learning</strong><p>Simple link to register, clearly marked as a demo while registration is not live.</p></div>
+            <div class="footer">Shared footer</div>
+          </div>
+          <aside class="sidebar">
+            <h3>Mobile order</h3>
+            <p class="mobile">Introduction → featured player → lesson details and transcript → wrapping category filters → single-column lesson list → next step.</p>
+            <hr class="rule">
+            <h3>Interaction notes</h3>
+            <p>Filters should be keyboard operable with a clearly announced selected state. Do not autoplay video. Explain when an external video host is used.</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="page" id="contact">
+        <h2>Contact</h2>
+        <div class="layout">
+          <div class="canvas">
+            <div class="nav"><strong>YIP mark + name</strong><span>Home · About · Videos · Contact · Register</span></div>
+            <div class="block hero"><strong>Questions or partnership ideas?</strong><p>Explain who should use this page and when to expect a reply, only if that response time is staffed.</p></div>
+            <div class="row">
+              <div class="form">
+                <strong>Send a message</strong>
+                <span class="field">Full name</span>
+                <span class="field">Email address</span>
+                <span class="field">Topic (optional)</span>
+                <span class="field">Message</span>
+                <span class="action">Send message</span>
+                <p class="label">Inline validation and a clear completion/error state.</p>
+              </div>
+              <div>
+                <div class="block"><strong>Contact details</strong><p>Email · phone/WhatsApp · service area, if confirmed.</p></div>
+                <div class="block"><strong>Partnership enquiries</strong><p>Route to an appropriate published contact.</p></div>
+                <div class="block"><strong>Social channels</strong><p>Links to official accounts; no location map unless there is a useful public office location.</p></div>
+              </div>
+            </div>
+            <div class="footer">Shared footer</div>
+          </div>
+          <aside class="sidebar">
+            <h3>Mobile order</h3>
+            <p class="mobile">Introduction → message form → contact details → partnership route → social links.</p>
+            <hr class="rule">
+            <h3>Prototype state</h3>
+            <p>Place a visible note beside the form: submissions are simulated and no message is sent. Do not suggest a response-time guarantee unless someone owns the inbox.</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="page" id="register">
+        <h2>Register</h2>
+        <div class="layout">
+          <div class="canvas">
+            <div class="nav"><strong>YIP mark + name</strong><span>Home · About · Videos · Contact · Register</span></div>
+            <div class="block hero"><strong>Create an account</strong><p>Explain what registration enables without promising access to features that are not live.</p></div>
+            <div class="alert"><strong>Prototype only:</strong> no account is created, no data is stored, and no payment is taken.</div>
+            <div class="row">
+              <div class="block"><strong>What registration is for</strong><p>Briefly describe the intended learning experience. Keep membership and paid benefits out until approved.</p><div class="callout">Age eligibility and any required guardian/consent process need a policy decision before real registration.</div></div>
+              <div class="form">
+                <strong>Registration form</strong>
+                <span class="field">Full name</span>
+                <span class="field">Email address</span>
+                <span class="field">Password</span>
+                <p class="label">Privacy notice and terms links; accessible password guidance.</p>
+                <span class="action">Create account (demo)</span>
+                <p class="label">Existing account? Sign-in link, if that flow is included in the prototype.</p>
+              </div>
+            </div>
+            <div class="footer">Shared footer</div>
+          </div>
+          <aside class="sidebar">
+            <h3>Mobile order</h3>
+            <p class="mobile">Prototype notice → concise value explanation → registration fields → privacy/terms links → sign-in link.</p>
+            <hr class="rule">
+            <h3>Decision gate</h3>
+            <p>Do not add an age field, paid plan selector or payment step until age handling, membership scope, legal/privacy review and provider approval are settled. Do not launch account creation before the identity and data model are approved.</p>
+          </aside>
+        </div>
+      </article>
+    </div>
+
+    <section class="shared">
+      <h2>Shared components and states</h2>
+      <p><strong>Every page:</strong> consistent navigation, visible active page, responsive footer, clear focus indicators and a single primary action per section.</p>
+      <p><strong>Forms:</strong> label every field, preserve entered values after validation errors, announce success/error messages, and keep demo states explicit.</p>
+      <p><strong>Video:</strong> no autoplay; provide captions/transcripts and avoid loading third-party embeds before the visitor chooses to play when feasible.</p>
+      <p><strong>Mobile:</strong> stack columns in reading order, keep controls comfortably tappable, and avoid horizontal overflow.</p>
+    </section>
+  </main>
+</body>
+</html>
