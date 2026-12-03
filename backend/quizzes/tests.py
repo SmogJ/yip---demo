@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -142,3 +143,66 @@ class QuizWorkflowTests(TestCase):
         resp = self.client.get(reverse("health_check"))
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json(), {"status": "ok"})
+
+    def test_pilot_html_flow_and_signup(self) -> None:
+        # Anonymous user can browse home and quiz page, but sees sign-in prompt
+        home_resp = self.client.get(reverse("home"))
+        self.assertEqual(home_resp.status_code, 200)
+        self.assertContains(home_resp, self.quiz.title)
+
+        page_url = reverse("quizzes:page", kwargs={"slug": self.quiz.slug})
+        anon_page = self.client.get(page_url)
+        self.assertEqual(anon_page.status_code, 200)
+        self.assertContains(anon_page, "Sign in to take this quiz")
+        self.assertNotContains(anon_page, "Answer Key (Window Closed)")
+
+        # Sign up requires 18-30 confirmation
+        signup_url = reverse("accounts:signup")
+        bad_signup = self.client.post(
+            signup_url,
+            {
+                "username": "tunde",
+                "display_name": "Tunde B.",
+                "email": "tunde@example.com",
+                "password1": "ComplexPass12345!",
+                "password2": "ComplexPass12345!",
+            },
+        )
+        self.assertEqual(bad_signup.status_code, 200)
+        self.assertFalse(User.objects.filter(username="tunde").exists())
+
+        good_signup = self.client.post(
+            signup_url,
+            {
+                "username": "tunde",
+                "display_name": "Tunde B.",
+                "email": "tunde@example.com",
+                "age_verified_18_plus": "on",
+                "password1": "ComplexPass12345!",
+                "password2": "ComplexPass12345!",
+            },
+        )
+        self.assertRedirects(good_signup, reverse("accounts:dashboard"))
+
+        # Submit quiz via HTML POST
+        submit_resp = self.client.post(
+            page_url,
+            {
+                f"question_{self.q1.id}": str(self.q1_right.id),
+                f"question_{self.q2.id}": str(self.q2_right.id),
+                f"question_{self.q3.id}": str(self.q3_right.id),
+            },
+        )
+        self.assertRedirects(submit_resp, page_url)
+
+        dash_resp = self.client.get(reverse("accounts:dashboard"))
+        self.assertEqual(dash_resp.status_code, 200)
+        self.assertContains(dash_resp, "Total Learning Points: <strong>100</strong>", html=False)
+
+    def test_seed_pilot_command_is_idempotent(self) -> None:
+        call_command("seed_pilot")
+        call_command("seed_pilot")
+        self.assertEqual(
+            QuizOccurrence.objects.filter(slug="pilot-1-week-1-quiz").count(),
+            1,
+        )

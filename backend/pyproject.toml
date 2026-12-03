@@ -14,6 +14,11 @@ dev = [
     "pytest-django>=4.9",
 ]
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["accounts*", "config*", "content*", "quizzes*", "rewards*"]
+namespaces = false
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.dev"
 python_files = ["tests.py", "test_*.py"]

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Youth Impact Project — Pilot #1{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div class="demo-banner">
+    YIP Pilot #1 (Ages 18–30) — Free learning lesson &amp; weekly quiz.
+  </div>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="{% url 'home' %}" class="brand">
+        <span class="brand-mark">Y</span> Youth Impact Project
+      </a>
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Pilot #1</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'accounts:dashboard' %}">My Progress</a></li>
+        {% endif %}
+      </ul>
+      <div class="nav-cta">
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-dark">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn btn-outline-dark">Sign in</a>
+          <a href="{% url 'accounts:signup' %}" class="btn btn-coral">Register</a>
+        {% endif %}
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="container" style="margin-top:1.2rem;">
+        {% for message in messages %}
+          <div class="form-note" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 Youth Impact Project — Pilot #1 (Ages 18–30)</span>
+        <span>Timezone: Africa/Lagos</span>
+      </div>
+    </div>
+  </footer>
+  <script src="{% static 'main.js' %}"></script>
+</body>
+</html>

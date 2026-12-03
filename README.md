@@ -25,4 +25,4 @@ Per `docs/adr/0001-server-rendered-modular-monolith.md` and `docs/design/yip-pro
 
 - **Architecture:** Server-rendered **Django + PostgreSQL** modular monolith with same-origin sessions and CSRF protection.
 - **Pilot #1 scope:** Ages **18–30**, featuring one free recorded lesson paired with one free weekly quiz occurrence (payments/subscriptions and prize campaigns are deferred to post-pilot phases).
-- **Local backend setup:** See `backend/` (`pyproject.toml`) to run migrations, Django checks, and the test suite.
+- **Local backend setup & docs:** See [backend/README.md](backend/README.md) for setup, `seed_pilot`, routes, and PostgreSQL CI details.

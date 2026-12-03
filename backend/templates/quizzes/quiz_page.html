@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} — Youth Impact Project{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">{{ quiz.get_status_display }} — Free for Pilot #1</span>
+    <h1>{{ quiz.title }}</h1>
+    <p>{{ quiz.description }}</p>
+  </div>
+</section>
+
+<section>
+  <div class="container two-col" style="align-items:flex-start;">
+    <div>
+      {% if quiz.offering %}
+        <div class="contact-info-card">
+          <span class="badge">Associated {{ quiz.offering.get_kind_display }}</span>
+          <h4>{{ quiz.offering.title }}</h4>
+          <p>{{ quiz.offering.description }}</p>
+          {% if quiz.offering.embed_url %}
+            <p style="margin-top:0.6rem;">
+              <a href="{{ quiz.offering.embed_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--coral); font-weight:600;">Watch lesson video</a>
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="contact-info-card">
+        <h4>Quiz Rules &amp; Window (Africa/Lagos)</h4>
+        <p><strong>Opens:</strong> {{ quiz.opens_at|date:"M j, Y H:i" }} WAT</p>
+        <p><strong>Closes (exclusive):</strong> {{ quiz.closes_at|date:"M j, Y H:i" }} WAT</p>
+        <p><strong>Maximum points:</strong> {{ quiz.max_points }} pts</p>
+        <p><strong>Points rule:</strong> <code>floor((your score / max quiz score) × {{ quiz.max_points }})</code></p>
+        <p><strong>Attempts allowed:</strong> {{ quiz.attempt_limit }} (highest score counts)</p>
+        <p><strong>Answer reveal:</strong> Score is shown immediately; correct answers are revealed only after the window closes.</p>
+      </div>
+
+      {% if attempts %}
+        <div class="contact-info-card">
+          <h4>Your Attempts (Best score: {{ best_score }})</h4>
+          {% for a in attempts %}
+            <p>Attempt #{{ a.attempt_number }}: <strong>{{ a.score }} / {{ a.max_score }}</strong> ({{ a.submitted_at|date:"M j, Y H:i" }} WAT)</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="form-card">
+      {% if not user.is_authenticated %}
+        <h3>Sign in to take this quiz</h3>
+        <p>You need a free Pilot #1 account (ages 18–30) to submit answers and earn learning points.</p>
+        <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1rem;">
+          <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-coral">Sign in</a>
+          <a href="{% url 'accounts:signup' %}" class="btn btn-outline-dark">Register free</a>
+        </div>
+      {% elif not is_open %}
+        <h3>Quiz window is closed</h3>
+        <p>Submissions are only accepted between {{ quiz.opens_at|date:"M j, Y H:i" }} and {{ quiz.closes_at|date:"M j, Y H:i" }} WAT.</p>
+      {% elif attempts_remaining == 0 %}
+        <h3>Attempt limit reached</h3>
+        <p>You have used all {{ quiz.attempt_limit }} permitted attempt(s) for this occurrence. Your best score is <strong>{{ best_score }}</strong>.</p>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          {% for q in questions %}
+            <fieldset style="border:none; padding:0; margin-bottom:1.5rem;">
+              <legend style="font-weight:700; color:var(--navy); margin-bottom:0.6rem;">
+                {{ q.order }}. {{ q.prompt }} ({{ q.points }} pt{{ q.points|pluralize }})
+              </legend>
+              {% for c in q.choices.all %}
+                <label style="display:block; margin-bottom:0.4rem; cursor:pointer;">
+                  <input type="radio" name="question_{{ q.id }}" value="{{ c.id }}" required>
+                  {{ c.text }}
+                </label>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          <button type="submit" class="btn btn-coral" style="width:100%; justify-content:center;">Submit Quiz</button>
+        </form>
+      {% endif %}
+
+      {% if answers_revealed %}
+        <hr style="margin:1.5rem 0; border:none; border-top:1px solid var(--paper-dim);">
+        <h4>Answer Key (Window Closed)</h4>
+        {% for q in questions %}
+          <p style="margin-top:0.6rem;"><strong>{{ q.order }}. {{ q.prompt }}</strong></p>
+          <ul style="margin:0.25rem 0 0.6rem 1.2rem;">
+            {% for c in q.choices.all %}
+              <li>{{ c.text }}{% if c.is_correct %} <strong>(Correct)</strong>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Pilot #1 — Youth Impact Project{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Pilot #1 — Ages 18–30</span>
+    <h1>Learn a practical skill, then test yourself.</h1>
+    <p>Watch the free featured lesson and complete the weekly quiz within its published window to earn score-proportional learning points.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container two-col" style="align-items:flex-start;">
+    <div>
+      <span class="kicker">Featured Lessons</span>
+      <h2>Free Learning Content</h2>
+      {% if offerings %}
+        {% for item in offerings %}
+          <div class="contact-info-card">
+            <span class="badge">{{ item.get_kind_display }} — {{ item.get_access_rule_display }}</span>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.description }}</p>
+            {% if item.embed_url %}
+              <p style="margin-top:0.6rem;"><a href="{{ item.embed_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--coral); font-weight:600;">Open lesson video</a></p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No lessons published yet. Run <code>python manage.py seed_pilot</code> to load sample Pilot #1 content.</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <span class="kicker">Weekly Assessments</span>
+      <h2>Quizzes</h2>
+      {% if quizzes %}
+        {% for quiz in quizzes %}
+          <div class="contact-info-card">
+            <span class="badge">{{ quiz.get_status_display }} — Up to {{ quiz.max_points }} pts</span>
+            <h4>{{ quiz.title }}</h4>
+            <p>Window: {{ quiz.opens_at|date:"M j, Y H:i" }} to {{ quiz.closes_at|date:"M j, Y H:i" }} WAT</p>
+            <p style="margin-top:0.6rem;">
+              <a href="{% url 'quizzes:page' slug=quiz.slug %}" class="btn btn-coral">Open quiz</a>
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No quizzes scheduled yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

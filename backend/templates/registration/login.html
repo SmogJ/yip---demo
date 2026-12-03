@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Youth Impact Project{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Pilot #1 Account</span>
+    <h1>Sign in</h1>
+    <p>Access your Pilot #1 lesson, weekly quiz, and learning points.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container narrow">
+    <div class="form-card">
+      <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="form-note" role="alert">Please check your username and password and try again.</div>
+        {% endif %}
+        <div class="field">
+          <label for="id_username">Username</label>
+          {{ form.username }}
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn-coral" style="width:100%; justify-content:center;">Sign in</button>
+      </form>
+      <p style="font-size:0.85rem; color:var(--muted); text-align:center; margin-top:1rem;">
+        New to Pilot #1? <a href="{% url 'accounts:signup' %}" style="color:var(--coral); font-weight:600;">Create an account</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

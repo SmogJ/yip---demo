@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}My Progress — Youth Impact Project{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Participant Dashboard</span>
+    <h1>Welcome, {{ user }}</h1>
+    <p>Total Learning Points: <strong>{{ total_points }}</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="container two-col" style="align-items:flex-start;">
+    <div>
+      <span class="kicker">Assessments</span>
+      <h2>Your Quiz Attempts</h2>
+      {% if attempts %}
+        {% for attempt in attempts %}
+          <div class="contact-info-card">
+            <h4>{{ attempt.quiz.title }} (Attempt #{{ attempt.attempt_number }})</h4>
+            <p>Score: <strong>{{ attempt.score }} / {{ attempt.max_score }}</strong> — submitted {{ attempt.submitted_at|date:"M j, Y H:i" }} WAT</p>
+            <p style="margin-top:0.4rem;"><a href="{% url 'quizzes:page' slug=attempt.quiz.slug %}" style="color:var(--coral); font-weight:600;">View quiz &amp; status</a></p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>You have not submitted a quiz yet. <a href="{% url 'home' %}" style="color:var(--coral); font-weight:600;">Go to Pilot #1</a></p>
+      {% endif %}
+    </div>
+
+    <div>
+      <span class="kicker">Auditable History</span>
+      <h2>Points Ledger</h2>
+      {% if ledger_entries %}
+        {% for entry in ledger_entries %}
+          <div class="contact-info-card">
+            <h4>{{ entry.delta|stringformat:"+d" }} pts — {{ entry.get_reason_code_display }}</h4>
+            <p>{{ entry.created_at|date:"M j, Y H:i" }} WAT</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No points awarded yet. Complete a weekly quiz to earn score-proportional points.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
